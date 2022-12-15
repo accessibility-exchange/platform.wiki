@@ -1,5 +1,7 @@
 # Release Process
 
+See also: [TAE Release Process](https://vimeo.com/781462101) video.
+
 ## Check Milestone for Current Release
 
 Make sure that all of the [issues](https://github.com/accessibility-exchange/platform/milestones) for the current [milestone](https://github.com/accessibility-exchange/platform/milestones) have been completed. If there are any open issues, either complete them or move to another milestone as needed. Once all of the issues for the milestone have been completed, close the milestone.
