@@ -2,6 +2,12 @@
 
 See also: [TAE Release Process](https://vimeo.com/781462101) video.
 
+## Code Freeze and QA
+
+Announce a code freeze and start QA process. At this time, no new code should be merged other that what is needed to address blockers identified during QA and things needed for the release process itself. QA can be performed against the [dev site](https://tae-dev.inclusivedesign.ca/en).
+
+Once QA has completed and all blockers for the release addressed, the release process can continue.
+
 ## Check Milestone for Current Release
 
 Make sure that all of the [issues](https://github.com/accessibility-exchange/platform/milestones) for the current [milestone](https://github.com/accessibility-exchange/platform/milestones) have been completed. If there are any open issues, either complete them or move to another milestone as needed. Once all of the issues for the milestone have been completed, close the milestone.
@@ -34,7 +40,7 @@ In the [`composer.json`](https://github.com/accessibility-exchange/platform/blob
 
 ## Merge to Staging and Production
 
-1. Locally merge dev into the staging branch and push up to GitHub; ensure your local branches are clean and up-to-date with the GitHub repo. An alternative would be to create a PR from `dev` to `staging` in GitHub and merge the PR.
+1. Locally merge the tagged version into the staging branch and push up to GitHub; ensure your local branches are clean and up-to-date with the GitHub repo. An alternative would be to create a PR from `dev` to `staging` in GitHub and merge the PR.
 2. On GitHub, the [staging branch](https://github.com/accessibility-exchange/platform/tree/staging) will display the GitHub action from which you can view the status of the [Circle CI tasks](https://app.circleci.com/pipelines/github/accessibility-exchange/platform/1980/workflows/d18e6518-a3e1-406e-81b5-2e363c7e8bb3/jobs/192) running the deployment to the [staging site](https://staging.accessibilityexchange.ca/en). You can login to Circle CI with your GitHub credentials to see more information about the tasks being run, but it isn't necessary.
 3. Repeat the above steps for the [`production branch`](https://github.com/accessibility-exchange/platform/tree/production).
 
@@ -61,6 +67,10 @@ For the production site this should not be needed after the initial "production"
 3. Exec into the pod to get access to a shell
 4. Launch tinker to run Laravel application commands to create the account(s); `php artisan tinker`
 5. Create the account for example: `User::factory()->create(['email' => 'email@example.com', 'name' => 'User Name', 'context' => 'administrator'])`. This user will need to reset their password immediately by using the forgot password flow from the staging site.
+
+## Lift Code Freeze
+
+Now that the release has been completed successfully, the repository can again receives merges of new code changes.
 
 
 
