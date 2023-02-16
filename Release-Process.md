@@ -68,6 +68,10 @@ For the production site this should not be needed after the initial "production"
 4. Launch tinker to run Laravel application commands to create the account(s); `php artisan tinker`
 5. Create the account for example: `User::factory()->create(['email' => 'email@example.com', 'name' => 'User Name', 'context' => 'administrator'])`. This user will need to reset their password immediately by using the forgot password flow from the staging site.
 
+## Testing
+
+After the site is updated, run through the release test plan and verify that paths through the system are functioning as expected. Any blocker issues must be addressed immediately.
+
 ## Lift Code Freeze
 
 Now that the release has been completed successfully, the repository can again receives merges of new code changes.
