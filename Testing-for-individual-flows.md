@@ -9,6 +9,7 @@ Please go through the create account process to make your account.
 * Please complete all the steps. When you are asked to pick your role (consultation participant, accessibility consultant, community connector), please select all three. 
 * You have completed this step when you have verified your email, and end up on your dashboard. Your dashboard should have quick links on one side, and notifications on the other. 
 
+_**Note:** After creating an account you may need to login as an Administrator to approve the account._
 
 # Set up your account
 Please do the below steps to set up your account. Once you set up your account you will be ready to consult on projects.
@@ -50,6 +51,9 @@ Check out the projects on this website.
 * Select and open any of the available projects and review its content. 
 
 # Engagements
+
+_**Note:** You may need to first create an engagement, as indicated in [Testing for Community Organization flows](https://github.com/accessibility-exchange/platform/wiki/Testing-for-Community-Organization-flows) and [Testing for Regulated Organization flows](https://github.com/accessibility-exchange/platform/wiki/Testing-for-Regulated-Organization-flows) testing flows._
+
 ## Sign up for an engagement
 Sign up for an open call engagement. An open call engagement is one that anyone can sign up, as long as your lived experiences match what the engagement is looking for.
 * Find the project named “[Insert sample project name here]”.
