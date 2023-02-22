@@ -70,7 +70,11 @@ For the production site this should not be needed after the initial "production"
 
 ## Testing
 
-After the site is updated, run through the release test plan and verify that paths through the system are functioning as expected. Any blocker issues must be addressed immediately.
+After the site is updated, run through the release test plans (see below) and verify that paths through the system are functioning as expected. Any blocker issues must be addressed immediately.
+
+* [Testing for Community Organization flows](https://github.com/accessibility-exchange/platform/wiki/Testing-for-Community-Organization-flows)
+* [Testing for Regulated Organization flows](https://github.com/accessibility-exchange/platform/wiki/Testing-for-Regulated-Organization-flows)
+* [Testing for individual flows](https://github.com/accessibility-exchange/platform/wiki/Testing-for-individual-flows)
 
 ## Lift Code Freeze
 
