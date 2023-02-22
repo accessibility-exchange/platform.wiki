@@ -9,6 +9,8 @@ Please go through the create account process to make your account.
 * When you get to a step “Who you’re joining as”, make sure to select “Regulated Organizations: Business, Federal Government and Public Sector Organizations ”
 * You have completed this step when you have verified your email, created your organization, and ended up on your dashboard.
 
+_**Note:** After creating an account you may need to login as an Administrator to approve the account._
+
 # Set up your account
 ## Set your website accessibility preferences
 * Go to settings, and go to “website accessibility preferences”.
