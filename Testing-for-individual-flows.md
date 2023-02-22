@@ -22,7 +22,7 @@ Please do the below steps to set up your account. Once you set up your account y
 * You are done with this step once you have filled out everything that is required, and saved.
 * You do not have to publish your page at this point.
 
-## Sign up for an orientation event
+## Verify your account
 * For testing purposes, log into the admin back end and go to manage accounts. Approve your own account. This is a stand in for the user going through the orientation process and application process for the Accessibility Consultant and Community Connector role.
 * You are done this step when your user account has been approved, and you received a verification email.
 
