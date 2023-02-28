@@ -74,7 +74,8 @@ After the site is updated, run through the release test plans (see below) and ve
 
 * [Testing for Community Organization flows](https://github.com/accessibility-exchange/platform/wiki/Testing-for-Community-Organization-flows)
 * [Testing for Regulated Organization flows](https://github.com/accessibility-exchange/platform/wiki/Testing-for-Regulated-Organization-flows)
-* [Testing for individual flows](https://github.com/accessibility-exchange/platform/wiki/Testing-for-individual-flows)
+* [Testing for Individual flows](https://github.com/accessibility-exchange/platform/wiki/Testing-for-individual-flows)
+* [Testing for Training Participant flows](https://github.com/accessibility-exchange/platform/wiki/Testing-for-Training-Participant-flows)
 
 ## Lift Code Freeze
 
