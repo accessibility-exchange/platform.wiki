@@ -62,7 +62,9 @@ Sign up for an open call engagement. An open call engagement is one that anyone 
 * You are done this step once you have:
   * Confirmed your lived experiences matches what the engagement is looking for
   * Confirmed your access needs
-  * Shared any necessary access needs
+    * You can choose to edit your access needs and return to confirm them
+  * Shared any necessary access needs, or requested to not share your access needs with the organization.
+    * This will only appear if you have selected access needs that cannot be anonymized
   * Land back on the engagement page, with the sign up button now reading “Leave Engagement”.
 
 ## Leaving an engagement
