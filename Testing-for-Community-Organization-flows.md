@@ -60,7 +60,7 @@ At this point, you are ready to get an estimate for how much your engagement wil
 * You are done with this step once you approve your estimate, and get an email notification confirming that your agreement has been received.
 
 ## Publish your engagement
-* Go back to the manage engagement page. There should be a green tag under engagement details that says "ready to publish". Click into this page, and publish the engagement details.
+* Go back to the manage engagement page. There should be a tag under engagement details that says "ready to publish". Click into this page, and publish the engagement details.
 * You are done this step when you go back to the manage engagement page, and the engagement details module has changed to the published state. It contains a button to copy the engagement details page link.
 
 ## If your engagement is using a Community Connector
