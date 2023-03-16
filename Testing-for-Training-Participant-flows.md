@@ -5,8 +5,6 @@ Please go through the create account process to make your account.
 * Please complete all the steps.
 * You have completed this step when you have verified your email, and end up on your dashboard. Your dashboard should have quick links. 
 
-_**Note:** After creating an account you may need to login as an Administrator to approve the account._
-
 # Take a course
 
 ## Go to course
