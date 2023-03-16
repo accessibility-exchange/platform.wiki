@@ -61,4 +61,4 @@ _**NOTE:** All of the questions are correctly answered by selecting the last two
 
 * From the top navigation, go to “Dashboard“.
 * From the “Quick links“, go to “My trainings“.
-* The “Sample course“ should be under “In progress“.
+* The “Sample course“ should be under “Completed“.
