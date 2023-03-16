@@ -9,8 +9,6 @@ Please go through the create account process to make your account.
 * Please complete all the steps. When you are asked to pick your role (consultation participant, accessibility consultant, community connector), please select all three. 
 * You have completed this step when you have verified your email, and end up on your dashboard. Your dashboard should have quick links on one side, and notifications on the other. 
 
-_**Note:** After creating an account you may need to login as an Administrator to approve the account._
-
 # Set up your account
 Please do the below steps to set up your account. Once you set up your account you will be ready to consult on projects.
 
@@ -131,4 +129,4 @@ _**NOTE:** All of the questions are correctly answered by selecting the last two
 
 * From the top navigation, go to “Dashboard“.
 * From the “Quick links“, go to “My trainings“.
-* The “Sample course“ should be under “In progress“.
+* The “Sample course“ should be under “Completed“.
