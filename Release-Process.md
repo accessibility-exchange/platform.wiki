@@ -24,7 +24,7 @@ If there are any changes, in a few minutes a branch with the changes will be pus
 
 ## Update Version Number in Composer File
 
-In the [`composer.json`](https://github.com/accessibility-exchange/platform/blob/dev/composer.json) file, update the version number to what the new release will be. This version update needs to be committed to the `dev` branch. Can make this change and commit directly to the `dev` branch and push up to the GitHub repo.
+In the [`composer.json`](https://github.com/accessibility-exchange/platform/blob/dev/composer.json) file, update the version number to what the new release will be. This version update needs to be committed to the `dev` branch. Submit a Pull Request for this change.
 
 ## Create a GitHub release
 
@@ -40,7 +40,7 @@ In the [`composer.json`](https://github.com/accessibility-exchange/platform/blob
 
 ## Merge to Staging and Production
 
-1. Locally merge the tagged version into the staging branch and push up to GitHub; ensure your local branches are clean and up-to-date with the GitHub repo. An alternative would be to create a PR from `dev` to `staging` in GitHub and merge the PR.
+1. Locally merge the tagged version into the staging branch and push up to GitHub; ensure your local branches are clean and up-to-date with the GitHub repo. An alternative would be to create a PR from `dev` to `staging` and `production` in GitHub and merge the PR.
 2. On GitHub, the [staging branch](https://github.com/accessibility-exchange/platform/tree/staging) will display the GitHub action from which you can view the status of the [Circle CI tasks](https://app.circleci.com/pipelines/github/accessibility-exchange/platform/1980/workflows/d18e6518-a3e1-406e-81b5-2e363c7e8bb3/jobs/192) running the deployment to the [staging site](https://staging.accessibilityexchange.ca/en). You can login to Circle CI with your GitHub credentials to see more information about the tasks being run, but it isn't necessary.
 3. Repeat the above steps for the [`production branch`](https://github.com/accessibility-exchange/platform/tree/production).
 
@@ -48,7 +48,9 @@ If the deployment fails, may need to check the Kubernetes deployment and/or talk
 
 ## Run migrations and seeders on
 
-This is typically only going to be needed for the staging deployment. However, up until the initial "production" release, this will also need to be run on production. Will need to run the migration and seeder against staging after a testing phase as well, to reset the state of the deployment.
+_**NOTE:** This is only required if the staging database needs to be wiped, and/or updated/replaced by data from seeders_
+
+This is typically only going to be needed for the staging deployment. However, up until the initial "production" release, this may also need to be run on production. Will need to run the migration and seeder against staging after a testing phase as well, to reset the state of the deployment.
 
 1. Login into Kubernetes cloud dashboard for staging
 2. Open one of the application pods
@@ -60,7 +62,7 @@ This is typically only going to be needed for the staging deployment. However, u
 
 ## Create Necessary Admin Accounts
 
-For the production site this should not be needed after the initial "production" release unless new accounts are required.
+For the production site this should not be needed after the initial "production" release unless new accounts are required. For the staging, this is only needed if the previous step was performed and the database wiped.
 
 1. Login into Kubernetes cloud dashboard for staging
 2. Open one of the application pods
