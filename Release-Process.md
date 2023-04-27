@@ -42,11 +42,24 @@ In the [`composer.json`](https://github.com/accessibility-exchange/platform/blob
 
 1. Locally merge the tagged version into the staging branch and push up to GitHub; ensure your local branches are clean and up-to-date with the GitHub repo. An alternative would be to create a PR from `dev` to `staging` and `production` in GitHub and merge the PR.
 2. On GitHub, the [staging branch](https://github.com/accessibility-exchange/platform/tree/staging) will display the GitHub action from which you can view the status of the [Circle CI tasks](https://app.circleci.com/pipelines/github/accessibility-exchange/platform/1980/workflows/d18e6518-a3e1-406e-81b5-2e363c7e8bb3/jobs/192) running the deployment to the [staging site](https://staging.accessibilityexchange.ca/en). You can login to Circle CI with your GitHub credentials to see more information about the tasks being run, but it isn't necessary.
-3. Repeat the above steps for the [`production branch`](https://github.com/accessibility-exchange/platform/tree/production).
+3. If the staging site deployment is working properly, repeat the above steps for the [`production branch`](https://github.com/accessibility-exchange/platform/tree/production).
 
-If the deployment fails, may need to check the Kubernetes deployment and/or talk to CoLab (the site host) to investigate. Some deployment failures may be related to dependency changes or file permissions.
+_**NOTE:** If the deployment fails, may need to check the Kubernetes deployment and/or talk to CoLab (the site host) to investigate. Some deployment failures may be related to dependency changes or file permissions._
 
-## Run migrations and seeders on
+## Run migrations and seeders
+
+### Update database tables 
+
+_**NOTE:** This is the typical migrations that will be run on staging and production deployments._
+
+1. Login into Kubernetes cloud dashboard
+2. Open one of the application pods
+3. Exec into the pod to get access to a shell
+4. Put the site into maintenance mode `php artisan down`
+5. Update the migrations, `php artisan migrate`
+6. Restore the staging site from maintenance mode `php artisan up`
+
+### Wipe/replace and re-seed database
 
 _**NOTE:** This is only required if the staging database needs to be wiped, and/or updated/replaced by data from seeders_
 
