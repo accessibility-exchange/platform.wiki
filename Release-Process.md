@@ -50,7 +50,7 @@ _**NOTE:** If the deployment fails, may need to check the Kubernetes deployment 
 
 ### Update database tables 
 
-_**NOTE:** This is the typical migrations that will be run on staging and production deployments._
+_**NOTE:** This is the typical migrations that will be run on staging and production deployments. These should be done automatically as part of the deploy, but can be run manually if needed._
 
 1. Login into Kubernetes cloud dashboard
 2. Open one of the application pods
