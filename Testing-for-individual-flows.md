@@ -7,7 +7,7 @@ Please go through the create account process to make your account.
 * From the home page, please make an account for yourself. 
 * When you get to a step “Who you’re joining as”, make sure to select “Individual”
 * Please complete all the steps. When you are asked to pick your role (consultation participant, accessibility consultant, community connector), please select all three. 
-* You have completed this step when you have verified your email, and end up on your dashboard. Your dashboard should have quick links on one side, and notifications on the other. 
+* You have completed this step when you have verified your email, and end up on your dashboard. Your dashboard should have your getting started module at the top, and below that - quick links on one side, and notifications on the other. 
 
 # Set up your account
 Please do the below steps to set up your account. Once you set up your account you will be ready to consult on projects.
