@@ -17,7 +17,7 @@ Please do the below steps to set up your account. Once you set up your account y
 * You can experiment with the accessibility preferences on this page, including contrast themes and a basic text to speech feature.
 
 ## Create your page 
-* Under “quick links”, click the link that will allow you to edit your public page. Please fill out your public page from here.
+* Under the getting started module, click the link that will allow you to edit your public page. Please fill out your public page from here.
 * You are done with this step once you have filled out everything that is required, and saved.
 * You do not have to publish your page at this point.
 
