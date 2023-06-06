@@ -61,7 +61,7 @@ _**NOTE:** This is the typical migrations that will be run on staging and produc
 
 ### Wipe/replace and re-seed database
 
-_**NOTE:** This is only required if the staging database needs to be wiped, and/or updated/replaced by data from seeders_
+_**NOTE:** This is only required if the dev or staging database needs to be wiped, and/or updated/replaced by data from seeders_
 
 This is typically only going to be needed for the staging deployment. However, up until the initial "production" release, this may also need to be run on production. Will need to run the migration and seeder against staging after a testing phase as well, to reset the state of the deployment.
 
@@ -71,6 +71,7 @@ This is typically only going to be needed for the staging deployment. However, u
 4. Put the staging site into maintenance mode `php artisan down`
 5. Update the migrations, clear the database, and run the production seeder `php artisan migrate:fresh --seeder ProductionSeeder`
    1. the production seeder also creates an initial admin account for IRIS. They will need to update the password via the staging site's forgot password flow.
+   2. for the dev site, can use the DevSeeder instead. `php artisan migrate:fresh --seeder DevSeeder`
 6. Restore the staging site from maintenance mode `php artisan up`
 
 ## Create Necessary Admin Accounts
