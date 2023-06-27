@@ -40,11 +40,34 @@ In the [`composer.json`](https://github.com/accessibility-exchange/platform/blob
 
 ## Merge to Staging and Production
 
-1. Locally merge the tagged version into the staging branch and push up to GitHub; ensure your local branches are clean and up-to-date with the GitHub repo. An alternative would be to create a PR from `dev` to `staging` and `production` in GitHub and merge the PR.
-2. On GitHub, the [staging branch](https://github.com/accessibility-exchange/platform/tree/staging) will display the GitHub action from which you can view the status of the [Circle CI tasks](https://app.circleci.com/pipelines/github/accessibility-exchange/platform/1980/workflows/d18e6518-a3e1-406e-81b5-2e363c7e8bb3/jobs/192) running the deployment to the [staging site](https://staging.accessibilityexchange.ca/en). You can login to Circle CI with your GitHub credentials to see more information about the tasks being run, but it isn't necessary.
-3. If the staging site deployment is working properly, repeat the above steps for the [`production branch`](https://github.com/accessibility-exchange/platform/tree/production).
+1. Locally merge the tagged version into the staging branch and push up to GitHub; ensure your local branches are clean and up-to-date with the GitHub repo before merging. 
 
-_**NOTE:** If the deployment fails, may need to check the Kubernetes deployment and/or talk to CoLab (the site host) to investigate. Some deployment failures may be related to dependency changes or file permissions._
+   ```
+   # Change to your local staging branch
+   git checkout staging
+
+   # Fetch from the GitHub repo; assumes your remote is named upstream.
+   git fetch upstream
+
+   # Ensure there are no changes in your local staging branch that aren't present in the GitHub staging branch
+   git log staging ^upstream/staging
+
+   # Merge your local staging with upstream to make sure they are in sync
+   git merge upstream/staging
+
+   # Merge in the tag (replace the {tag name} with the tag you just created
+   git merge {tag name}
+
+   # Push the merged changes back up to GitHub. If you have a GitHub fork you can push there first to verify the changes.
+   git push upstream staging
+   ```
+   _**NOTE:** An alternative would be to create a PR from `dev` to `staging` and `production` in GitHub and merge the PR._
+2. On GitHub, the [staging branch](https://github.com/accessibility-exchange/platform/tree/staging) will display the GitHub action for mirroring the staging branch from GitHub to the hosted GitLab instance.
+3. Once the GitLab instance has been updated, it will trigger a CI/CD job to deploy to Kubernetes. (requires access to see).
+4. Once deployed to Kubernetes it will take about several minutes for the pods to be redeployed. (requires access to see).
+5. If the staging site deployment is working properly, repeat the above steps for the [`production branch`](https://github.com/accessibility-exchange/platform/tree/production) as needed.
+
+_**NOTE:** If the deployment fails, may need to check the Kubernetes deployment and/or talk to CoLab (the site host) to investigate. Some deployment failures may be related to dependency changes, file permissions, caching, or database._
 
 ## Run migrations and seeders
 
