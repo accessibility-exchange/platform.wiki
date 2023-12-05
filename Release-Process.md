@@ -22,21 +22,13 @@ Make sure that all translations have been synced to the repository.
 
 If there are any changes, in a few minutes a branch with the changes will be pushed to the repo and an PR generated against the `dev` branch with the changes. This will need to be merged into the GitHub repo.
 
-## Update Version Number in Composer File
+## Tag and Release
 
-In the [`composer.json`](https://github.com/accessibility-exchange/platform/blob/dev/composer.json) file, update the version number to what the new release will be. This version update needs to be committed to the `dev` branch. Submit a Pull Request for this change.
+This project uses [Release Please](https://github.com/googleapis/release-please) to automate the release and tagging process. As changes are merged into the `dev` branch, Release Please maintains a PR for the upcoming release. Release Please bump the version number `composer.json` and will take care of generating the release notes, the GitHub release, and Git tag. All of those steps will be completed when the release PR is merged into the `dev` branch. 
 
-## Create a GitHub release
+The version number uses [SemVer](https://semver.org/) and will automatically be bumped based on the commit prefixes. See: ["How should I write my commits"](https://github.com/googleapis/release-please#how-should-i-write-my-commits) for more information.
 
-1. Create a [new Release in GitHub](https://github.com/accessibility-exchange/platform/releases/new)
-2. Under "Choose A Tag", specify the new tag named after the release version (e.g. v1.0.0-alpha.6). This will create the git tag when the release is published.
-3. Leave the "Target" as "dev" to create the tag and release from the `dev` branch.
-4. For the "Release title", specify the same name as the tag/version number.
-5. Click "Generate release notes" which essentially pulls in a git log of all the changes since the last release.
-6. Review the log of changes for things that can be omitted. For example, the "chore" localization commits can be omitted. We may want to also break off the dependency updates into a separate section.
-7. If this is a pre-release will need to check the "Set as a pre-release" checkbox
-8. Can click "Save Draft" if you'd like to store the progress on the draft release without publishing it. For example, you want to make more changes to the Release notes, or there are more commits still coming in. This will not create the tag.
-9. When you are ready to publish the release click "Publish release" which will create the release and generate the git tag.
+_**NOTE:** The `Publish Release` GitHub action can be triggered manually from the Actions page. This may be useful if you need to modify a release notes (see: ["How can I fix release notes?"](https://github.com/googleapis/release-please#how-can-i-fix-release-notes))._
 
 ## Merge to Staging and Production
 
@@ -67,6 +59,21 @@ In the [`composer.json`](https://github.com/accessibility-exchange/platform/blob
 4. Once deployed to Kubernetes it will take about several minutes for the pods to be redeployed. (requires access to see).
 5. If the staging site deployment is working properly, repeat the above steps for the [`production branch`](https://github.com/accessibility-exchange/platform/tree/production) as needed.
 
+<!--
+
+TODO: Updated release instructions for when PRs are auto generated for margining tags into Staging and Production
+
+When a GitHub release is created, it will automatically trigger GitHub Actions to generate PRs to the Staging and Production branches from the released tag. These PRs can be merged into the related branches when they are ready to be deployed.
+
+_**NOTE:** Pre-releases only trigger PRs against Staging._
+_**NOTE:** The `Sync release` GitHub Actions can be triggered manually from the Actions page._
+
+After the PR is merged into the specified branch. The branch will be mirrored to the Hosted GitLab instance which will trigger off the Kubernetes deployment. Once deployed to Kubernetes it will take about several minutes for the pods to be redeployed.
+
+-->
+
+_**NOTE:** Special access is required to see the status of the GitLab pipeline and Kubernetes deployment._
+
 _**NOTE:** If the deployment fails, may need to check the Kubernetes deployment and/or talk to CoLab (the site host) to investigate. Some deployment failures may be related to dependency changes, file permissions, caching, or database._
 
 ## Run migrations and seeders
@@ -86,16 +93,15 @@ _**NOTE:** This is the typical migrations that will be run on staging and produc
 
 _**NOTE:** This is only required if the dev or staging database needs to be wiped, and/or updated/replaced by data from seeders_
 
-This is typically only going to be needed for the staging deployment. However, up until the initial "production" release, this may also need to be run on production. Will need to run the migration and seeder against staging after a testing phase as well, to reset the state of the deployment.
+This is typically only going to be needed for the dev or staging deployment.
 
 1. Login into Kubernetes cloud dashboard for staging
 2. Open one of the application pods
 3. Exec into the pod to get access to a shell
-4. Put the staging site into maintenance mode `php artisan down`
-5. Update the migrations, clear the database, and run the production seeder `php artisan migrate:fresh --seeder ProductionSeeder`
-   1. the production seeder also creates an initial admin account for IRIS. They will need to update the password via the staging site's forgot password flow.
-   2. for the dev site, can use the DevSeeder instead. `php artisan migrate:fresh --seeder DevSeeder`
-6. Restore the staging site from maintenance mode `php artisan up`
+4. Put the site into maintenance mode `php artisan down`
+5. Update the migrations, clear the database, and run the production seeder `php artisan migrate:fresh`
+   1. for the dev site, can use the DevSeeder. `php artisan migrate:fresh --seeder DevSeeder`
+6. Restore the site from maintenance mode `php artisan up`
 
 ## Create Necessary Admin Accounts
 
