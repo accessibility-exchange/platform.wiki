@@ -59,19 +59,6 @@ _**NOTE:** The `Publish Release` GitHub action can be triggered manually from th
 4. Once deployed to Kubernetes it will take about several minutes for the pods to be redeployed. (requires access to see).
 5. If the staging site deployment is working properly, repeat the above steps for the [`production branch`](https://github.com/accessibility-exchange/platform/tree/production) as needed.
 
-<!--
-
-TODO: Updated release instructions for when PRs are auto generated for margining tags into Staging and Production
-
-When a GitHub release is created, it will automatically trigger GitHub Actions to generate PRs to the Staging and Production branches from the released tag. These PRs can be merged into the related branches when they are ready to be deployed.
-
-_**NOTE:** Pre-releases only trigger PRs against Staging._
-_**NOTE:** The `Sync release` GitHub Actions can be triggered manually from the Actions page._
-
-After the PR is merged into the specified branch. The branch will be mirrored to the Hosted GitLab instance which will trigger off the Kubernetes deployment. Once deployed to Kubernetes it will take about several minutes for the pods to be redeployed.
-
--->
-
 _**NOTE:** Special access is required to see the status of the GitLab pipeline and Kubernetes deployment._
 
 _**NOTE:** If the deployment fails, may need to check the Kubernetes deployment and/or talk to CoLab (the site host) to investigate. Some deployment failures may be related to dependency changes, file permissions, caching, or database._
