@@ -90,6 +90,24 @@ This is typically only going to be needed for the dev or staging deployment.
    1. for the dev site, can use the DevSeeder. `php artisan migrate:fresh --seeder DevSeeder`
 6. Restore the site from maintenance mode `php artisan up`
 
+### Re-seed a single database table
+
+_**NOTE:** This is not a typical action but may be needed if there are a large number of changes to a relatively static table. It should be avoided where possible and cannot be used if anything depends on the IDs._
+
+1. Backup database as needed
+2. Login into Kubernetes cloud dashboard for the deployment
+3. Open one of the application pods
+4. Exec into the pod to get access to a shell
+5. Put the site into maintenance mode `php artisan down`
+6. Truncate the table to be re-seeded
+   1. Launch tinker to run Laravel application commands to truncate the table; `php artisan tinker`
+   2. Run `{ModelName}::truncate();` where `{ModelName}` should be replaced by the name of the model for whose table needs to be truncated. For example to truncate the `interpretations` table run `Interpretation::truncate();`
+   3. Exit tinker; run `exit`
+7. Re-seed the database table
+   1. Run `php artisan db:seed --class={SeederName}` where `{SeederName}` is replaced by the name of the Seeder to run. This seeder must be specific to the table that needs to be re-seeded and not one that affects any other table.
+8. Verify the database is correct. If it isn't, restore the database from the backup.
+9. Restore the site from maintenance mode `php artisan up`
+
 ## Create Necessary Admin Accounts
 
 For the production site this should not be needed after the initial "production" release unless new accounts are required. For the staging, this is only needed if the previous step was performed and the database wiped.
