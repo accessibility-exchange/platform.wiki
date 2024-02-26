@@ -95,6 +95,10 @@ This is typically only going to be needed for the dev or staging deployment.
 _**NOTE:** This is not a typical action but may be needed if there are a large number of changes to a relatively static table. It should be avoided where possible and cannot be used if anything depends on the IDs._
 
 1. Backup database as needed
+   1. Log into PhpMyAdmin
+   2. Go to the database
+   3. Go to the Export tab
+   4. Export the database as needed.
 2. Login into Kubernetes cloud dashboard for the deployment
 3. Open one of the application pods
 4. Exec into the pod to get access to a shell
