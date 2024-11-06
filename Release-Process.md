@@ -24,7 +24,7 @@ If there are any changes, in a few minutes a branch with the changes will be pus
 
 ## Tag and Release
 
-This project uses [Release Please](https://github.com/googleapis/release-please) to automate the release and tagging process. As changes are merged into the `dev` branch, Release Please maintains a PR for the upcoming release. Release Please bump the version number `composer.json` and will take care of generating the release notes, the GitHub release, and Git tag. All of those steps will be completed when the release PR is merged into the `dev` branch. 
+This project uses [Release Please](https://github.com/googleapis/release-please) to automate the release and tagging process. As changes are merged into the `dev` branch, Release Please maintains a PR for the upcoming release. Release Please bumps the version number in `composer.json` and will take care of generating the release notes, the GitHub release, and Git tag. All of those steps will be completed when the release PR is merged into the `dev` branch. 
 
 The version number uses [SemVer](https://semver.org/) and will automatically be bumped based on the commit prefixes. See: ["How should I write my commits"](https://github.com/googleapis/release-please#how-should-i-write-my-commits) for more information.
 
@@ -32,36 +32,62 @@ _**NOTE:** The `Publish Release` GitHub action can be triggered manually from th
 
 ## Merge to Staging and Production
 
-1. Locally merge the tagged version into the staging branch and push up to GitHub; ensure your local branches are clean and up-to-date with the GitHub repo before merging. 
+After a release has been published, it will automatically trigger the release tag to be merged into the `staging` branch.
 
-   ```
-   # Change to your local staging branch
-   git checkout staging
+For releasing to `production`, or if the release isn't automatically merged into `staging`, you can trigger the "Merge Release" workflow manually.
 
-   # Fetch from the GitHub repo; assumes your remote is named upstream.
-   git fetch upstream
+1. Go to the [Actions](https://github.com/accessibility-exchange/platform/actions) tab in the GitHub Repository
+2. Select the [Merge Release workflow](https://github.com/accessibility-exchange/platform/actions/workflows/merge-release.yml) from the left navigation.
+3. Expand the "Run workflow" drop down
+4. Set the branch (`staging` or `production`) to merge into and the release tag to merge (you can find this from the [release](https://github.com/accessibility-exchange/platform/releases) page)
+5. Activate the "Run workflow" button
 
-   # Ensure there are no changes in your local staging branch that aren't present in the GitHub staging branch
-   git log staging ^upstream/staging
+After the release has been merged:
+1. On GitHub, the respective branch will display the GitHub action for mirroring the staging branch from GitHub to the hosted GitLab instance.
+2. Once the GitLab instance has been updated, it will trigger a CI/CD job to deploy to Kubernetes. (requires access to see).
+3. Once deployed to Kubernetes it will take about several minutes for the pods to be redeployed. (requires access to see).
 
-   # Merge your local staging with upstream to make sure they are in sync
-   git merge upstream/staging
-
-   # Merge in the tag (replace the {tag name} with the tag you just created
-   git merge {tag name}
-
-   # Push the merged changes back up to GitHub. If you have a GitHub fork you can push there first to verify the changes.
-   git push upstream staging
-   ```
-   _**NOTE:** An alternative would be to create a PR from `dev` to `staging` and `production` in GitHub and merge the PR._
-2. On GitHub, the [staging branch](https://github.com/accessibility-exchange/platform/tree/staging) will display the GitHub action for mirroring the staging branch from GitHub to the hosted GitLab instance.
-3. Once the GitLab instance has been updated, it will trigger a CI/CD job to deploy to Kubernetes. (requires access to see).
-4. Once deployed to Kubernetes it will take about several minutes for the pods to be redeployed. (requires access to see).
-5. If the staging site deployment is working properly, repeat the above steps for the [`production branch`](https://github.com/accessibility-exchange/platform/tree/production) as needed.
+Typically you'll release to staging first and test out the changes before releasing to production.
 
 _**NOTE:** Special access is required to see the status of the GitLab pipeline and Kubernetes deployment._
 
 _**NOTE:** If the deployment fails, may need to check the Kubernetes deployment and/or talk to CoLab (the site host) to investigate. Some deployment failures may be related to dependency changes, file permissions, caching, or database._
+
+### Manually merging releases
+
+If the "Merge Release" workflow does not work, or you prefer to manually release, you can use git commands in a terminal to perform the merging locally and then push up to GitHub.
+
+Locally merge the tagged version into the branch (`staging` or `production`) and push up to GitHub; ensure your local branches are clean and up-to-date with the GitHub repo before merging. 
+
+1. Checkout out the branch locally
+   ```bash
+   git checkout {branch name}
+   ```
+
+2. Fetch from the project's GitHub repo remote. Likely origin or upstream
+   ```bash
+   git fetch {remote name}
+   ```
+
+3. Ensure there are no changes in your local branch that aren't present in the project's GitHub branch
+   ```bash
+   git log {branch name} ^{remote name}/{branch name}
+   ```
+
+4. Merge your local branch with the project's GitHub branch to make sure they are in sync
+   ```bash
+   git merge {remote name}/{branch name}
+   ```
+
+5. Merge in the release tag
+   ```bash
+   git merge {tag name}
+   ```
+
+6. Push the merged changes back up to GitHub. If you have a GitHub fork you can push there first to verify the changes.
+   ```bash
+   git push {remote name} {branch name}
+   ```
 
 ## Run migrations and seeders
 
