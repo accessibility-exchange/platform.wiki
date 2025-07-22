@@ -2,7 +2,7 @@ From time-to-time there may be an occasion where a hotfix is needed to address a
 
 ## Communicate and Triage
 
-When the critical issue is discovered the development team along with other relevant stakeholders should the review issue and decide the appropriate course of action. If an immediate release is required the method (standard or hotfix) should be determined. The service org should be consulted to determine the appropriate time for the release to minimize disruptions.
+When the critical issue is discovered the development team along with other relevant stakeholders should the review issue and decide the appropriate course of action. If an immediate release is required the method ([[standard|Release Process]] or hotfix) should be determined. The service org should be consulted to determine the appropriate time for the release to minimize disruptions.
 
 ## Creating the Hotfix branch
 
@@ -35,7 +35,7 @@ Only required changes should go into the `hotfix` branch. New features and extra
 
 ### Changing the base branch
 
-If the fix was started off of a branch other than `hotfix`, e.g. `dev`, the base of the branch can be switched. This is likely to happen in the case where a critical vulnerability is reported and addressed by an automated dependency pull request. If a pull request was already made, navigate to the pull request page in GitHub and change the base branch to `hotfix`. Next you’ll locally change the base of the branch and push back up to the pull request's branch.
+If the fix was started off of a branch other than `hotfix`, e.g. `dev`, the base of the branch can be switched. This is likely to happen in the case where a critical vulnerability is reported and addressed by an automated dependency pull request. If a pull request was already made, navigate to the pull request page in GitHub and change the base branch to `hotfix`. Next you’ll locally change the base of the branch and push back up to the pull request's branch. (See: [Moving a git branch to a new base](https://nedbatchelder.com/blog/202202/moving_a_git_branch_to_a_new_base.html))
 
 ```
 # make sure your local dev branch is up-to-date
