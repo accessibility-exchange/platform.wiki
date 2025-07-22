@@ -68,17 +68,29 @@ At this point the pull request on GitHub should be automatically updated and you
 
 ## Releasing
 
-For hotfixes you’ll need to manually create the release, as the automated releases are based off of the `dev` branch.
+### Release commit
+
+For hotfixes you’ll need to manually create the release commit, as the automated releases are based off of the `dev` branch.
 
 See a `chore(release)` commit from a prior release to know what to update. It’ll likely include:
 
-- .release-please-manifest.json
+- .release-please-manifest.json **Do Not Update**
 - CHANGELOG.md
 - composer.json
 
-Make the appropriate changes in a new `chore(release)` commit on the `hotfix` branch.
+_**NOTE:** Do not update the `.release-please-manifest.json` file. Leaving it as is will allow release-please to keep generating the proper next version with the full change log from the last non-hotfix release._
 
-To create the release:
+Make the appropriate changes in a new `chore(release)` commit and push to the `hotfix` branch.
+
+1. Create a new branch from the `hotfix` branch
+2. Make the necessary fixes
+3. use a commit message like "chore(release): release {version}"
+4. Submit a pull request against the `hotfix` branch
+5. Review and test the changes
+6. When ready, merge the pull request into the `hotfix` branch
+
+### To create the release
+
 * Go to the [releases](https://github.com/accessibility-exchange/platform/releases) page
 * Click "Draft a new release"
 * Use "hotfix" as a target  
