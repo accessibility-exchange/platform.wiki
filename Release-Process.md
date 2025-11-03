@@ -28,7 +28,9 @@ This project uses [Release Please](https://github.com/googleapis/release-please)
 
 The version number uses [SemVer](https://semver.org/) and will automatically be bumped based on the commit prefixes. See: ["How should I write my commits"](https://github.com/googleapis/release-please#how-should-i-write-my-commits) for more information.
 
-_**NOTE:** The `Publish Release` GitHub action can be triggered manually from the Actions page. This may be useful if you need to modify a release notes (see: ["How can I fix release notes?"](https://github.com/googleapis/release-please#how-can-i-fix-release-notes))._
+_**NOTE:** The `Publish Release` GitHub action can be triggered manually from the Actions page. This may be useful if you need to modify the release notes (see: ["How can I fix release notes?"](https://github.com/googleapis/release-please#how-can-i-fix-release-notes))._
+
+_**NOTE:** Release Please does not automatically handle pre-release versioning. You'll need to push an empty commit with the pre-release version number to instruct Release Please about what the pre-release version number should be. You'll need to do this for all pre-release versions. When you are ready to cut the stable release you will need to push another empty commit with the correct stable release number. (see: ["How do I change the version number?"](https://github.com/googleapis/release-please?tab=readme-ov-file#how-do-i-change-the-version-number))_
 
 ## Merge to Staging and Production
 
@@ -45,13 +47,13 @@ For releasing to `production`, or if the release isn't automatically merged into
 After the release has been merged:
 1. On GitHub, the respective branch will display the GitHub action for mirroring the staging branch from GitHub to the hosted GitLab instance.
 2. Once the GitLab instance has been updated, it will trigger a CI/CD job to deploy to Kubernetes. (requires access to see).
-3. Once deployed to Kubernetes it will take about several minutes for the pods to be redeployed. (requires access to see).
+3. Once deployed to Kubernetes it will take several minutes for the pods to be redeployed. (requires access to see).
 
 Typically you'll release to staging first and test out the changes before releasing to production.
 
 _**NOTE:** Special access is required to see the status of the GitLab pipeline and Kubernetes deployment._
 
-_**NOTE:** If the deployment fails, may need to check the Kubernetes deployment and/or talk to CoLab (the site host) to investigate. Some deployment failures may be related to dependency changes, file permissions, caching, or database._
+_**NOTE:** If the deployment fails, you may need to check the Kubernetes deployment and/or talk to CoLab (the site host) to investigate. Some deployment failures may be related to dependency changes, file permissions, caching, or database._
 
 ### Manually merging releases
 
@@ -88,6 +90,30 @@ Locally merge the tagged version into the branch (`staging` or `production`) and
    ```bash
    git push {remote name} {branch name}
    ```
+
+### Merge conflicts
+
+Ideally you should never encounter a merge conflict when merging in a release tag. However, in some cases, like a direct change being pushed to the staging or production branches, you may encounter a merge conflict. In this case you should resolve the conflicts and complete the merge. Though you must pay special attention if the merge conflict is in a lock file (`package-lock.json` or `composer.lock`), so as not to change any of the dependencies.
+
+#### Conflicts in `package-lock.json`
+
+To resolve merge conflicts in the `package-lock.json` file:
+
+1. Resolve conflicts in the file as per usual, accepting the correct changes.
+2. Run `npm install --package-lock-only`
+   - This will regenerate only the `package-lock.json` file and not update the system.
+   - See: [npm-install docs](https://docs.npmjs.com/cli/v11/commands/npm-install)
+3. Commit the merge
+
+#### Conflicts in `composer.lock`
+
+If the only merge conflict is for `content-hash` this resolution is simple:
+
+1. Resolve the conflict by choosing any of the options for the new `content-hash` value.
+2. Run `composer update --lock` to update only the lock file
+3. Commit the merge
+
+If there are additional areas in the `composer.lock` file that have conflicts the safest way to handle it is to [reapply the changes](https://getcomposer.org/doc/articles/resolving-merge-conflicts.md#1-reapplying-changes). However, you must take care to ensure all of the required changes are correct. 
 
 ## Run migrations and seeders
 
