@@ -4,7 +4,7 @@ See also: [TAE Release Process](https://vimeo.com/781462101) video.
 
 ## Code Freeze and QA
 
-Announce a code freeze and start QA process. At this time, no new code should be merged other that what is needed to address blockers identified during QA and things needed for the release process itself. QA can be performed against the [dev site](https://tae-dev.inclusivedesign.ca/en).
+Announce a code freeze and start QA process. At this time, no new code should be merged other that what is needed to address blockers identified during QA and things needed for the release process itself. QA can be performed against the [dev site](https://tae-dev.inclusivedesign.ca) or the [staging site](https://staging.accessibilityexchange.ca) if testing a pre-release.
 
 Once QA has completed and all blockers for the release addressed, the release process can continue.
 
