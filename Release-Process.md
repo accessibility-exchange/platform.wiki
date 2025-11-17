@@ -32,6 +32,8 @@ _**NOTE:** The `Publish Release` GitHub action can be triggered manually from th
 
 _**NOTE:** Release Please does not automatically handle pre-release versioning. You'll need to push an empty commit with the pre-release version number to instruct Release Please about what the pre-release version number should be. You'll need to do this for all pre-release versions. When you are ready to cut the stable release you will need to push another empty commit with the correct stable release number. (see: ["How do I change the version number?"](https://github.com/googleapis/release-please?tab=readme-ov-file#how-do-i-change-the-version-number))_
 
+_**NOTE:** When creating a pre-release make sure to edit the GitHub release and mark the checkbox "Set as a pre-release"._
+
 ## Merge to Staging and Production
 
 After a release has been published, it will automatically trigger the release tag to be merged into the `staging` branch.
